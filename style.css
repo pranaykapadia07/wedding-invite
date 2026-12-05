@@ -1,0 +1,893 @@
+/* ==========================================================================
+   DESIGN TOKENS — Paper-cut Storybook Palette & Typography
+   ========================================================================== */
+:root {
+  --navy-deep: #092642;
+  --navy: #0f3b63;
+  --navy-light: #164b7a;
+  --gold: #c9a24b;
+  --gold-bright: #ebd28f;
+  --gold-dark: #977227;
+  --cream: #f4ebd9;
+  --olive: #6c7c54;
+  --olive-dark: #4e5d3b;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --cutout-shadow: drop-shadow(0 12px 18px rgba(4, 15, 29, 0.55))
+    drop-shadow(0 3px 6px rgba(4, 15, 29, 0.45));
+  --card-shadow: 0 18px 36px rgba(4, 15, 29, 0.52),
+    0 4px 10px rgba(4, 15, 29, 0.38);
+}
+
+/* ==========================================================================
+   BASE & MOBILE-FIRST RESET (360px baseline)
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--navy);
+  color: var(--gold);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+  background: radial-gradient(circle at 50% 0%, var(--navy-light) 0%, var(--navy) 55%, var(--navy-deep) 100%);
+  color: var(--gold);
+  line-height: 1.5;
+  position: relative;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Subtle paper-grain texture over the whole page */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Paper-cut drop-shadow helper */
+.paper-cut {
+  filter: var(--cutout-shadow);
+}
+
+/* Gold foil shimmer text */
+.gold-foil {
+  color: var(--gold);
+  background: linear-gradient(
+    135deg,
+    #b58b35 0%,
+    #f1dca0 32%,
+    #c9a24b 58%,
+    #f7e6b7 80%,
+    #a87f2d 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Missing-asset gold-outlined placeholder box */
+.asset-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 76px;
+  min-width: 76px;
+  border: 1.5px dashed var(--gold);
+  border-radius: 12px;
+  background: linear-gradient(
+    145deg,
+    rgba(201, 162, 75, 0.14),
+    rgba(9, 38, 66, 0.65)
+  );
+  color: var(--gold-bright);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.6rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  box-shadow: inset 0 0 0 4px rgba(15, 59, 99, 0.45);
+}
+
+.asset-placeholder::before {
+  content: "✦";
+  font-size: 0.95rem;
+  margin-bottom: 0.2rem;
+  color: var(--gold);
+}
+
+/* ==========================================================================
+   FLOATING MUSIC BUTTON
+   ========================================================================== */
+.music-btn {
+  position: fixed;
+  right: 14px;
+  bottom: 16px;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  background: rgba(9, 38, 66, 0.88);
+  backdrop-filter: blur(8px);
+  color: var(--gold-bright);
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(4, 15, 29, 0.5);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.music-btn:hover,
+.music-btn:focus-visible {
+  transform: translateY(-2px);
+  background: rgba(15, 59, 99, 0.95);
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
+.music-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.music-btn .icon-pause {
+  display: none;
+}
+
+.music-btn.is-playing .icon-play {
+  display: none;
+}
+
+.music-btn.is-playing .icon-pause {
+  display: block;
+}
+
+/* ==========================================================================
+   SHARED SKY ORNAMENTS (8-point stars, star.png & gold puzzle sparkles)
+   ========================================================================== */
+.sky-ornaments {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.sky-star,
+.sky-puzzle {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.8;
+  animation: twinkle var(--twinkle-duration, 3.6s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+.sky-star img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sky-star .asset-placeholder {
+  min-width: 18px;
+  min-height: 18px;
+  padding: 0;
+  font-size: 0;
+  border-radius: 50%;
+  border-style: solid;
+}
+
+.sky-star .asset-placeholder::before {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: scale(0.86) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12) rotate(8deg);
+  }
+}
+
+/* ==========================================================================
+   SECTION 1: HERO
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4.5rem 1.25rem 5.5rem;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #164b7a 0%, var(--navy) 55%, var(--navy-deep) 100%);
+}
+
+.hero-float {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-moon {
+  top: 8%;
+  left: 6%;
+  width: clamp(78px, 24vw, 155px);
+  aspect-ratio: 1 / 1;
+}
+
+.hero-balloon {
+  top: 12%;
+  right: 5%;
+  width: clamp(86px, 26vw, 175px);
+  aspect-ratio: 4 / 5;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+}
+
+.hero-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 500;
+}
+
+.hero-name {
+  display: block;
+  font-size: clamp(3.35rem, 15vw, 6.75rem);
+  line-height: 1.02;
+  letter-spacing: 0.04em;
+}
+
+.hero-weds {
+  display: block;
+  font-size: clamp(1.1rem, 4.4vw, 1.75rem);
+  font-variant: small-caps;
+  letter-spacing: 0.28em;
+  color: var(--cream);
+  margin: 0.35rem 0;
+  opacity: 0.92;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--gold-bright);
+}
+
+.scroll-hint-text {
+  font-size: 0.85rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.scroll-hint-line {
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(to bottom, var(--gold-bright), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%,
+  100% {
+    transform: scaleY(0.5);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   SECTION 2: SCROLL STORY (PINNED PARALLAX SCENE)
+   ========================================================================== */
+.story {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 45%, #123e68 100%);
+  border-top: 1px solid rgba(201, 162, 75, 0.2);
+  border-bottom: 1px solid rgba(201, 162, 75, 0.2);
+}
+
+.story-stage {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  max-width: 1120px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.story-layer {
+  position: absolute;
+  will-change: transform, opacity;
+}
+
+/* Palace sitting on clouds */
+.story-palace-group {
+  left: 50%;
+  top: 10%;
+  transform: translateX(-50%);
+  width: clamp(230px, 72vw, 480px);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.story-palace {
+  width: 78%;
+  aspect-ratio: 4 / 3;
+  z-index: 2;
+}
+
+.story-clouds {
+  width: 100%;
+  aspect-ratio: 16 / 6;
+  margin-top: -12%;
+  z-index: 3;
+}
+
+/* Juti balloon floating across */
+.story-balloon {
+  top: 24%;
+  left: -18%;
+  width: clamp(82px, 24vw, 150px);
+  aspect-ratio: 4 / 5;
+  z-index: 4;
+}
+
+/* Cream & olive floral borders */
+.story-floral-left,
+.story-floral-right {
+  bottom: 0;
+  width: clamp(92px, 28vw, 230px);
+  aspect-ratio: 3 / 5;
+  z-index: 5;
+  border-radius: 16px;
+}
+
+.story-floral-left {
+  left: -6px;
+}
+
+.story-floral-right {
+  right: -6px;
+}
+
+/* Couple scene at the bottom center */
+.story-couple {
+  bottom: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(210px, 64vw, 420px);
+  aspect-ratio: 4 / 3;
+  z-index: 6;
+}
+
+/* ==========================================================================
+   SECTION 3: INVITE TEXT (PATTERNED NAVY + CREAM/OLIVE FLORAL ACCENTS)
+   ========================================================================== */
+.invite {
+  position: relative;
+  padding: 4.5rem 1rem;
+  /* Patterned navy damask/lattice background */
+  background-color: var(--navy);
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(201, 162, 75, 0.14), transparent 60%),
+    url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C9A24B' stroke-opacity='0.14' stroke-width='0.9'%3E%3Cpath d='M36 4 L68 36 L36 68 L4 36 Z'/%3E%3Ccircle cx='36' cy='36' r='10'/%3E%3Cpath d='M36 18 L40 32 L54 36 L40 40 L36 54 L32 40 L18 36 L32 32 Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.invite-frame {
+  position: relative;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 2.75rem 1.35rem 3rem;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(15, 59, 99, 0.94), rgba(9, 38, 66, 0.96));
+  border: 1.5px solid var(--gold);
+  border-radius: 22px;
+  box-shadow:
+    inset 0 0 0 7px rgba(244, 235, 217, 0.08),
+    inset 0 0 0 9px rgba(108, 124, 84, 0.45),
+    var(--card-shadow);
+}
+
+/* Cream & olive paper-cut corner motifs */
+.corner-ornament {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--cream);
+  opacity: 0.72;
+}
+
+.corner-tl {
+  top: 14px;
+  left: 14px;
+  border-right: none;
+  border-bottom: none;
+  border-top-left-radius: 8px;
+}
+
+.corner-tr {
+  top: 14px;
+  right: 14px;
+  border-left: none;
+  border-bottom: none;
+  border-top-right-radius: 8px;
+}
+
+.corner-bl {
+  bottom: 14px;
+  left: 14px;
+  border-right: none;
+  border-top: none;
+  border-bottom-left-radius: 8px;
+}
+
+.corner-br {
+  bottom: 14px;
+  right: 14px;
+  border-left: none;
+  border-top: none;
+  border-bottom-right-radius: 8px;
+}
+
+.invite-ganesh {
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 1.2rem;
+}
+
+.invite-blessings-prefix {
+  font-size: clamp(1.05rem, 3.8vw, 1.25rem);
+  font-style: italic;
+  color: var(--cream);
+  opacity: 0.92;
+}
+
+.invite-grandparents {
+  font-size: clamp(1.1rem, 4vw, 1.35rem);
+  font-weight: 600;
+  color: var(--gold-bright);
+  margin-top: 0.25rem;
+}
+
+.invite-grandparents:empty {
+  display: none;
+}
+
+.invite-hosts {
+  font-size: clamp(1.22rem, 4.5vw, 1.55rem);
+  font-weight: 600;
+  color: var(--gold-bright);
+  margin-top: 0.3rem;
+}
+
+.invite-heading {
+  font-size: clamp(2.65rem, 11vw, 4.25rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  line-height: 1.1;
+  margin: 1.15rem 0 0.9rem;
+}
+
+.invite-subtext {
+  font-size: clamp(1.05rem, 4vw, 1.3rem);
+  color: var(--cream);
+  max-width: 30ch;
+  margin: 0 auto 1.25rem;
+}
+
+.invite-couple {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  margin: 0.75rem 0 1.2rem;
+}
+
+.invite-name {
+  font-size: clamp(2.85rem, 12vw, 4.75rem);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.invite-amp {
+  font-size: clamp(1.6rem, 6vw, 2.35rem);
+  font-style: italic;
+  color: var(--cream);
+  line-height: 1;
+}
+
+.invite-daughter-line {
+  font-size: clamp(1.05rem, 4vw, 1.3rem);
+  color: var(--cream);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.invite-daughter-line strong {
+  color: var(--gold-bright);
+  font-weight: 600;
+  font-size: 1.12em;
+}
+
+.invite-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin: 1.6rem auto 1.15rem;
+  max-width: 240px;
+}
+
+.invite-divider::before,
+.invite-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.divider-star {
+  color: var(--olive);
+  background: var(--cream);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+.invite-events-lead {
+  font-size: clamp(1.15rem, 4.2vw, 1.4rem);
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: var(--gold-bright);
+}
+
+/* ==========================================================================
+   SECTION 4: EVENTS — 4 ARCH-SHAPED GOLD-BORDERED CARDS
+   ========================================================================== */
+.events {
+  padding: 2.5rem 1.1rem 4.5rem;
+  background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+}
+
+.events-grid {
+  max-width: 920px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.4rem;
+}
+
+.event-card {
+  position: relative;
+  /* Classic storybook arch silhouette */
+  border-radius: 220px 220px 22px 22px;
+  padding: 2.4rem 1.45rem 2.1rem;
+  text-align: center;
+  background: linear-gradient(180deg, #134471 0%, #0b2c4c 100%);
+  border: 2px solid var(--gold);
+  box-shadow:
+    inset 0 0 0 6px rgba(15, 59, 99, 0.9),
+    inset 0 0 0 7.5px rgba(201, 162, 75, 0.55),
+    var(--card-shadow);
+  transform-origin: center bottom;
+}
+
+/* Subtle cream & olive floral ribbon along bottom of arch */
+.event-card::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 10px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--olive), var(--cream), var(--olive));
+  opacity: 0.65;
+}
+
+/* Peeking moon on the side of every event card */
+.card-moon {
+  position: absolute;
+  top: 24%;
+  right: -20px;
+  width: 56px;
+  height: 56px;
+  z-index: 3;
+  pointer-events: none;
+  transform: rotate(12deg);
+}
+
+.event-card:nth-child(even) .card-moon {
+  right: auto;
+  left: -20px;
+  transform: scaleX(-1) rotate(12deg);
+}
+
+.card-moon .asset-placeholder {
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 50%;
+  font-size: 0.55rem;
+  padding: 0.25rem;
+}
+
+.event-illustration {
+  width: clamp(135px, 44vw, 185px);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto 1.2rem;
+}
+
+.event-illustration img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.event-name {
+  font-size: clamp(1.95rem, 7vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.event-date {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--cream);
+}
+
+.event-time {
+  font-size: 1.05rem;
+  color: var(--gold-bright);
+  margin-bottom: 0.65rem;
+}
+
+.event-venue {
+  font-size: 1.02rem;
+  font-style: italic;
+  color: var(--cream);
+  opacity: 0.9;
+  margin-bottom: 1.15rem;
+}
+
+.event-route {
+  display: inline-block;
+  color: var(--gold-bright);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: var(--gold);
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.event-route:hover,
+.event-route:focus-visible {
+  color: var(--cream);
+}
+
+/* ==========================================================================
+   SECTION 5: FOOTER — RSVP & COUNTDOWN
+   ========================================================================== */
+.footer {
+  position: relative;
+  padding: 3.5rem 1.1rem 6rem;
+  text-align: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 100%, #154977 0%, var(--navy-deep) 75%);
+  border-top: 1px solid rgba(201, 162, 75, 0.28);
+}
+
+.footer-card {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem;
+  border-radius: 24px;
+  border: 1.5px solid var(--gold);
+  background: rgba(9, 38, 66, 0.85);
+  box-shadow: var(--card-shadow);
+}
+
+.footer-message {
+  font-size: clamp(1.85rem, 7vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 1.65rem;
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.55rem;
+  max-width: 420px;
+  margin: 0 auto 0.85rem;
+}
+
+.countdown-unit {
+  padding: 0.7rem 0.25rem;
+  border-radius: 14px;
+  border: 1px solid rgba(201, 162, 75, 0.55);
+  background: rgba(15, 59, 99, 0.7);
+}
+
+.countdown-value {
+  display: block;
+  font-size: clamp(1.55rem, 6vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--gold-bright);
+}
+
+.countdown-label {
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cream);
+  margin-top: 0.2rem;
+}
+
+.countdown-note {
+  font-size: 0.98rem;
+  font-style: italic;
+  color: var(--cream);
+  opacity: 0.86;
+  margin-bottom: 1.75rem;
+}
+
+.rsvp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 2.1rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--gold-bright);
+  background: linear-gradient(135deg, #b88e36, #dfc073, #b28830);
+  color: var(--navy-deep);
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.rsvp-btn:hover,
+.rsvp-btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(4, 15, 29, 0.55);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (Tablet & Desktop)
+   ========================================================================== */
+@media (min-width: 720px) {
+  .invite {
+    padding: 6rem 2rem;
+  }
+
+  .invite-frame {
+    padding: 3.75rem 3rem 4rem;
+  }
+
+  .invite-couple {
+    flex-direction: row;
+    justify-content: center;
+    gap: 1.1rem;
+  }
+
+  .events {
+    padding: 3.5rem 2rem 6rem;
+  }
+
+  .events-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem 2.75rem;
+  }
+
+  .event-card {
+    padding: 2.8rem 2rem 2.4rem;
+  }
+
+  .card-moon {
+    width: 68px;
+    height: 68px;
+    right: -28px;
+  }
+
+  .event-card:nth-child(even) .card-moon {
+    left: -28px;
+  }
+
+  .footer {
+    padding: 4.5rem 2rem 6rem;
+  }
+
+  .footer-card {
+    padding: 3.25rem 2.5rem;
+  }
+}
+
+/* ==========================================================================
+   PREFERS-REDUCED-MOTION ACCESSIBILITY
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .sky-star,
+  .sky-puzzle,
+  .scroll-hint-line {
+    animation: none !important;
+  }
+
+  .story-balloon {
+    left: 68%;
+    top: 22%;
+  }
+}

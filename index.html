@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Invitation</title>
+
+  <!-- Cormorant Garamond from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Subtle paper-grain texture overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Floating Music Toggle Button (starts only on user tap) -->
+  <button
+    id="music-toggle"
+    class="music-btn"
+    type="button"
+    aria-label="Play background music"
+    aria-pressed="false"
+  >
+    <span class="music-icon" aria-hidden="true">
+      <!-- Play icon -->
+      <svg class="icon-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+        <path d="M8 5.14v14l11-7-11-7z" />
+      </svg>
+      <!-- Pause icon -->
+      <svg class="icon-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+        <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+      </svg>
+    </span>
+    <span class="music-label" data-bind="music.playLabel"></span>
+  </button>
+
+  <audio id="bg-music" loop preload="none"></audio>
+
+  <main>
+    <!-- =========================================================
+         SECTION 1: HERO — Full-screen starry navy sky
+    ========================================================== -->
+    <section id="hero" class="section hero" aria-label="Wedding Hero">
+      <!-- Twinkling 8-point stars & gold puzzle sparkles (populated by JS) -->
+      <div class="sky-ornaments" id="hero-sky-ornaments" aria-hidden="true"></div>
+
+      <!-- Floating sleeping crescent moon -->
+      <div class="hero-float hero-moon paper-cut" aria-hidden="true">
+        <img
+          src="assets/moon.png"
+          alt="Sleeping crescent moon"
+          data-placeholder="moon.png"
+        />
+      </div>
+
+      <!-- Floating golden juti-shaped hot air balloon -->
+      <div class="hero-float hero-balloon paper-cut" aria-hidden="true">
+        <img
+          src="assets/balloon.png"
+          alt="Golden juti hot air balloon"
+          data-placeholder="balloon.png"
+        />
+      </div>
+
+      <!-- Centered Couple Names -->
+      <div class="hero-content">
+        <h1 class="hero-names">
+          <span class="hero-name hero-groom gold-foil" data-bind="couple.groom"></span>
+          <span class="hero-weds" data-bind="hero.connector"></span>
+          <span class="hero-name hero-bride gold-foil" data-bind="couple.bride"></span>
+        </h1>
+      </div>
+
+      <!-- Scroll Hint -->
+      <div class="scroll-hint" aria-hidden="true">
+        <span class="scroll-hint-text" data-bind="hero.scrollHint"></span>
+        <span class="scroll-hint-line"></span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: SCROLL STORY — Pinned parallax storybook scene
+    ========================================================== -->
+    <section id="story" class="section story" aria-label="Wedding Story Scene">
+      <div class="story-stage">
+        <div class="sky-ornaments" id="story-sky-ornaments" aria-hidden="true"></div>
+
+        <!-- Layer 1: Clouds & Palace rising into view -->
+        <div class="story-layer story-palace-group paper-cut">
+          <div class="story-palace">
+            <img
+              src="assets/palace.png"
+              alt="Storybook palace"
+              loading="lazy"
+              data-placeholder="palace.png"
+            />
+          </div>
+          <div class="story-clouds">
+            <img
+              src="assets/clouds.png"
+              alt="Floating clouds"
+              loading="lazy"
+              data-placeholder="clouds.png"
+            />
+          </div>
+        </div>
+
+        <!-- Layer 2: Juti hot air balloon floating across -->
+        <div class="story-layer story-balloon paper-cut" aria-hidden="true">
+          <img
+            src="assets/balloon.png"
+            alt="Floating golden juti balloon"
+            loading="lazy"
+            data-placeholder="balloon.png"
+          />
+        </div>
+
+        <!-- Layer 3: Cream & olive paper-cut floral borders -->
+        <div class="story-layer story-floral-left paper-cut" aria-hidden="true">
+          <img
+            src="assets/floral-left.png"
+            alt="Left floral border"
+            loading="lazy"
+            data-placeholder="floral-left.png"
+          />
+        </div>
+        <div class="story-layer story-floral-right paper-cut" aria-hidden="true">
+          <img
+            src="assets/floral-right.png"
+            alt="Right floral border"
+            loading="lazy"
+            data-placeholder="floral-right.png"
+          />
+        </div>
+
+        <!-- Layer 4: Couple scene rising at the bottom -->
+        <div class="story-layer story-couple paper-cut">
+          <img
+            src="assets/couple-scene.png"
+            alt="Wedding couple illustration"
+            loading="lazy"
+            data-placeholder="couple-scene.png"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: INVITE TEXT — Patterned navy background
+    ========================================================== -->
+    <section id="invite" class="section invite" aria-label="Formal Invitation">
+      <div class="invite-frame paper-cut">
+        <!-- Corner cream & olive floral accents -->
+        <span class="corner-ornament corner-tl" aria-hidden="true"></span>
+        <span class="corner-ornament corner-tr" aria-hidden="true"></span>
+        <span class="corner-ornament corner-bl" aria-hidden="true"></span>
+        <span class="corner-ornament corner-br" aria-hidden="true"></span>
+
+        <!-- Gold Ganesh Emblem -->
+        <div class="invite-ganesh paper-cut">
+          <img
+            src="assets/ganesh.png"
+            alt="Lord Ganesh emblem"
+            loading="lazy"
+            data-placeholder="ganesh.png"
+          />
+        </div>
+
+        <p class="invite-blessings-prefix" data-bind="invite.blessingsPrefix"></p>
+        <p class="invite-grandparents" id="invite-grandparents" data-bind="family.grandparents"></p>
+        <p class="invite-hosts" data-bind="family.groomParents"></p>
+
+        <h2 class="invite-heading gold-foil" data-bind="invite.headline"></h2>
+
+        <p class="invite-subtext" data-bind="invite.subtext"></p>
+
+        <div class="invite-couple">
+          <span class="invite-name gold-foil" data-bind="couple.groom"></span>
+          <span class="invite-amp" data-bind="invite.ampersand"></span>
+          <span class="invite-name gold-foil" data-bind="couple.bride"></span>
+        </div>
+
+        <p class="invite-daughter-line">
+          <span data-bind="invite.brideParentsPrefix"></span>
+          <strong data-bind="family.brideParents"></strong>
+        </p>
+
+        <div class="invite-divider" aria-hidden="true">
+          <span class="divider-star">✦</span>
+        </div>
+
+        <p class="invite-events-lead" data-bind="invite.eventsLead"></p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: EVENTS — 4 arch-shaped gold-bordered cards
+    ========================================================== -->
+    <section id="events" class="section events" aria-label="Wedding Events">
+      <div class="events-grid" id="events-grid">
+        <!-- Event cards injected from WEDDING_CONFIG in script.js -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: FOOTER — RSVP & Live Countdown
+    ========================================================== -->
+    <footer id="footer" class="section footer" aria-label="RSVP and Countdown">
+      <div class="sky-ornaments" id="footer-sky-ornaments" aria-hidden="true"></div>
+
+      <div class="footer-card paper-cut">
+        <p class="footer-message gold-foil" data-bind="footer.message"></p>
+
+        <!-- Countdown Timer -->
+        <div class="countdown" id="countdown" aria-live="polite">
+          <div class="countdown-unit">
+            <span class="countdown-value" id="cd-days">00</span>
+            <span class="countdown-label" data-bind="countdown.labels.days"></span>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-value" id="cd-hours">00</span>
+            <span class="countdown-label" data-bind="countdown.labels.hours"></span>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-value" id="cd-minutes">00</span>
+            <span class="countdown-label" data-bind="countdown.labels.minutes"></span>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-value" id="cd-seconds">00</span>
+            <span class="countdown-label" data-bind="countdown.labels.seconds"></span>
+          </div>
+        </div>
+        <p class="countdown-note" id="countdown-note" data-bind="countdown.subtitle"></p>
+
+        <!-- WhatsApp RSVP Button -->
+        <a
+          id="rsvp-button"
+          class="rsvp-btn paper-cut"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-bind="rsvp.buttonText"
+        ></a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- GSAP + ScrollTrigger from cdnjs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
