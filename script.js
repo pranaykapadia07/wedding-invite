@@ -21,7 +21,7 @@ const C = {
   msg: "We can't wait to celebrate with you",
   await: "Awaiting your gracious presence",
   family: "Kapadia Family",
-  phone: "9876543210", // <-- put the real 10-digit WhatsApp number here
+  phone: "7999910345", // <-- put the real 10-digit WhatsApp number here
   wa: "We will attend the wedding",
   rsvp: "RSVP on WhatsApp",
   music: "assets/wedding-music.mp3",
