@@ -4,6 +4,7 @@ const C = {
   bride: "Pragati",
   blessing: "With the blessings of God and elders",
   hosts: "Yogesh Kapadia & Nandini Kapadia",
+  groomParents: "Mukesh Gupta & Anshu Gupta",
   headline: "INVITE",
   sub: "You to join us in the wedding celebrations of",
   lead: "On the following events",
@@ -80,18 +81,20 @@ for (let i = 0; i < 24; i++) {
   if (tick()) { const t = setInterval(() => !tick() && clearInterval(t), 1000); }
 })();
 
-/* ===== Music: plays automatically (no buttons) =====
-   Browsers block sound until the visitor touches the page,
-   so it starts on the first tap/click/key, and instantly if allowed. */
+/* ===== Music + opening screen =====
+   Browsers never allow sound without a tap, so the opening screen's
+   single tap starts the music. If the browser does allow it, we skip the screen. */
 (function () {
   const a = document.getElementById("bg-music");
+  const splash = document.getElementById("splash");
   a.src = C.music;
   a.volume = 0.7;
-  const evs = ["pointerdown", "touchend", "click", "keydown", "wheel"];
-  const stop = () => evs.forEach((e) => removeEventListener(e, go));
-  function go() { a.play().then(stop, () => {}); }
-  evs.forEach((e) => addEventListener(e, go, { passive: true }));
-  go();
+  const close = () => splash.classList.add("hide");
+  document.getElementById("open-btn").addEventListener("click", () => {
+    a.play().catch(() => {});
+    close();
+  });
+  a.play().then(close, () => {});
 })();
 
 /* ===== Animations ===== */

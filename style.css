@@ -35,6 +35,7 @@ main,footer{position:relative;z-index:2}
 .ganesh{width:78px;margin:0 auto 1rem}
 .blessing{font-style:italic;font-size:clamp(1.05rem,3.8vw,1.25rem)}
 .hosts{font-size:clamp(1.3rem,4.8vw,1.7rem);font-weight:700;color:var(--rose);margin-top:.2rem}
+.hosts2{margin-top:.5rem;color:var(--maroon)}
 .invite-h{font-size:clamp(2.6rem,11vw,4rem);font-weight:600;letter-spacing:.22em;text-indent:.22em;color:var(--maroon);margin:1rem 0 .6rem}
 .sub{max-width:30ch;margin:0 auto 1rem;font-size:clamp(1.05rem,4vw,1.3rem)}
 .couple-pic{width:min(60vw,240px);margin:.5rem auto}
@@ -69,3 +70,12 @@ main,footer{position:relative;z-index:2}
 
 @media(min-width:720px){.grid{grid-template-columns:1fr 1fr;gap:3rem 2.5rem}.card{padding:3.6rem 3rem 3rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.orb{animation:none;opacity:.45}}
+
+/* opening screen */
+.splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;padding:1.5rem;text-align:center;background:linear-gradient(180deg,#fdf5ee,#f8e4dc 55%,#f3d3d3);transition:opacity .9s ease,visibility .9s}
+.splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-namah{width:min(70vw,300px)}
+.splash-names{font-size:clamp(1.8rem,7vw,2.6rem);font-weight:600;color:var(--maroon)}
+.splash-names em{font-size:1.1rem;color:var(--gold);letter-spacing:.2em;font-variant:small-caps}
+.open-btn{font-family:var(--serif);font-size:1.2rem;font-weight:700;letter-spacing:.06em;color:#fff;background:linear-gradient(135deg,#c8566f,#a8445f);border:0;border-radius:999px;padding:.9rem 2.2rem;cursor:pointer;box-shadow:0 10px 22px rgba(123,45,69,.3);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}

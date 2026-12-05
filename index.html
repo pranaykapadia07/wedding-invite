@@ -13,6 +13,13 @@
 <div class="glow" id="glow" aria-hidden="true"></div>
 <audio id="bg-music" loop preload="auto"></audio>
 
+<!-- Opening screen: one tap starts the music (browsers require a tap for sound) -->
+<div id="splash" class="splash">
+  <img class="splash-namah" src="assets/ganesh-namah.png" alt="Shri Ganeshay Namah" />
+  <p class="splash-names"><span data-k="groom"></span> <em>weds</em> <span data-k="bride"></span></p>
+  <button id="open-btn" class="open-btn" type="button">Tap to open the invitation</button>
+</div>
+
 <main>
   <!-- 1. HERO -->
   <section id="hero" class="hero">
@@ -41,6 +48,7 @@
       <img class="ganesh pc" src="assets/ganesh.png" alt="Ganesh" />
       <p class="blessing" data-k="blessing"></p>
       <p class="hosts" data-k="hosts"></p>
+      <p class="hosts hosts2" data-k="groomParents"></p>
       <h2 class="invite-h" data-k="headline"></h2>
       <p class="sub" data-k="sub"></p>
       <img class="couple-pic pc" src="assets/couple-scene.png" alt="Couple" />
